@@ -1,0 +1,203 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Verdict CRM — демо облачной версии</title>
+<meta name="claude:search" content="Демо облачной CRM таксопарка Verdict: экран входа, панель, водители, автопарк, финансы, команда с ролями, журнал действий. Тестовые данные, тёмная тема с зелёным акцентом.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* ДЕМО: имитация Supabase в памяти страницы. Настоящая версия — в архиве проекта. */
+(()=>{const dt=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10),T='t';let S=0;
+const D={members:[{user_id:'u1',tenant_id:T,role:'owner',status:'active',full_name:'Айдар',email:'owner@verdict.kz',created_at:'1'},{user_id:'u2',tenant_id:T,role:'manager',status:'active',full_name:'Мадина',email:'manager@verdict.kz',created_at:'2'},{user_id:'u3',tenant_id:T,role:'accountant',status:'active',full_name:'Динара',email:'buh@verdict.kz',created_at:'3'}],
+tenants:[{id:T,name:'Verdict Таксопарк',phone:'+7 700 000 00 00',address:'Алматы'}],invites:[{id:'i1',email:'operator@verdict.kz',role:'operator'}],audit_log:[],
+drivers:[{id:'d1',name:'Ерлан Сериков',phone:'+77011112233',iin:'900101300123',lic:'AB123456',car:'Toyota Camry',plate:'777ABC02',status:'Активен',balance:42000,debt:0,reg:dt(40)},{id:'d2',name:'Нурлан Ахметов',phone:'+77022223344',iin:'880202300456',lic:'AB654321',car:'',plate:'',status:'Свободен',balance:8000,debt:0,reg:dt(3)},{id:'d3',name:'Асхат Бекенов',phone:'+77033334455',iin:'950303300789',lic:'AB777888',car:'Hyundai Sonata',plate:'123XYZ02',status:'Заблокирован',balance:0,debt:25000,reg:dt(90)}],
+cars:[{id:'c1',model:'Toyota Camry',year:2021,plate:'777ABC02',vin:'JTNB11HK0M3000001',owner:'Verdict',status:'В аренде',driver:'Ерлан Сериков',rent:12000,inspect:dt(-120),insur:dt(-10)},{id:'c2',model:'Hyundai Sonata',year:2019,plate:'123XYZ02',vin:'',owner:'Verdict',status:'На ремонте',driver:'',rent:10000,inspect:dt(-200),insur:dt(-300)}],
+tx:[...Array(8)].map((_,i)=>({id:'x'+i,date:dt(i*2),type:i%3==2?'Расход':i%3?'Аренда':'Комиссия',amount:[12000,36000,9000,12000,24000,15000,12000,30000][i],driver:'Ерлан Сериков',note:''})),
+orders:[{id:'o1',no:'A-1001',driver:'Ерлан Сериков',at:dt(0)+'T09:30',price:3500,fee:350,status:'Выполнен',src:'Приложение',client:'Мария'},{id:'o2',no:'A-1002',driver:'Ерлан Сериков',at:dt(1)+'T18:10',price:5200,fee:520,status:'Выполнен',src:'Звонок',client:'Данияр'},{id:'o3',no:'A-1003',driver:'Нурлан Ахметов',at:dt(1)+'T20:00',price:2800,fee:0,status:'Отменён',src:'Приложение',client:'Мария'}],
+clients:[{id:'k1',name:'Мария',phone:'+77055556677',note:'Постоянный клиент'},{id:'k2',name:'Данияр',phone:'+77066667788',note:''}]};
+const from=t=>{let op='s',pay,f=[];const run=()=>{const rows=D[t].filter(x=>f.every(([k,v])=>x[k]==v));if(op!='s')D.audit_log.unshift({at:new Date().toISOString(),user_id:'u1',tbl:t,action:{i:'INSERT',u:'UPDATE',d:'DELETE'}[op]});
+if(op=='i'){D[t].push({...pay,tenant_id:T});return{data:[pay],error:null}}if(op=='u'){rows.forEach(x=>Object.assign(x,pay));return{data:rows,error:null}}if(op=='d'){D[t]=D[t].filter(x=>!rows.includes(x));return{data:rows,error:null}}return{data:rows,error:null}};
+const b={select:()=>b,order:()=>b,limit:()=>b,is:()=>b,eq:(k,v)=>{f.push([k,v]);return b},insert:r=>{op='i';pay=r;return b},update:r=>{op='u';pay=r;return b},delete:()=>{op='d';return b},maybeSingle:()=>Promise.resolve({data:run().data[0]||null}),then:(a,c)=>Promise.resolve(run()).then(a,c)};return b};
+window.CFG={url:'https://demo.supabase.co',key:'demo'};
+window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:S?{}:null}}),getUser:async()=>({data:{user:S?{id:'u1'}:null}}),signInWithPassword:async()=>{S=1;return{data:{},error:null}},signUp:async()=>{S=1;return{data:{session:{}},error:null}},resetPasswordForEmail:async()=>({error:null}),updateUser:async()=>({error:null}),signOut:async()=>{S=0;return{}},onAuthStateChange(){}},from,
+rpc:async(n,a)=>{if(n=='invite_member')D.invites.push({id:''+Math.random(),email:a.p_email,role:a.p_role});if(n=='cancel_invite')D.invites=D.invites.filter(i=>i.id!=a.p_id);if(n=='set_member')Object.assign(D.members.find(x=>x.user_id==a.p_user),{role:a.p_role,status:a.p_status});if(n=='set_my_name')D.members[0].full_name=a.p_name;return{data:n=='export_tenant'?{}:null,error:null}},channel:()=>({on(){return this},subscribe(){}})})};
+addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.textContent='ДЕМО · любой email и пароль · данные не сохраняются';d.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#2dff7a;color:#04130a;font:600 12px Onest,system-ui;padding:6px 10px;border-radius:99px;z-index:20';document.body.append(d)})})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#0b0d0c;--p:#141816;--p2:#1b201d;--ln:#272d29;--tx:#eaf0ea;--mu:#8b968f;--g:#2dff7a;--w:#ffb84d;--r:#ff6161;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Onest,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+nav{background:var(--p);border-right:1px solid var(--ln);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.lg{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}.lg i{width:34px;height:34px;border-radius:10px;background:var(--g);color:#04130a;display:grid;place-items:center;font:700 18px Onest;font-style:normal}
+.lg b{display:block;font-size:16px;letter-spacing:.5px}.lg small,small,.mu{color:var(--mu)}
+.nv{display:flex;flex-direction:column;gap:2px;flex:1}
+.nv button{display:flex;gap:10px;align-items:center;width:100%;padding:10px 12px;border:0;background:none;color:var(--mu);border-radius:10px;font:inherit;cursor:pointer;text-align:left;transition:.15s}
+.nv button:hover{background:var(--p2);color:var(--tx)}.nv .on{background:#16281d;color:var(--g)}.nv em{margin-left:auto;background:var(--g);color:#04130a;border-radius:99px;padding:0 7px;font-size:11px;font-weight:700;font-style:normal}
+main{padding:24px;max-width:1240px;width:100%}
+.hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}h1{font-size:24px;margin:0}h2{margin:0 0 14px}h3{margin:18px 0 6px;font-size:14px;color:var(--mu)}
+.tl{display:flex;flex-wrap:wrap;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:16px;box-shadow:0 8px 24px #0006}
+.k{font-size:24px;font-weight:700;margin-top:4px}.k.g{color:var(--g)}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:14px}
+.sc{overflow-x:auto;padding:6px 8px}table{width:100%;border-collapse:collapse}
+th{color:var(--mu);font-weight:500;text-align:left;padding:10px;white-space:nowrap}td{padding:10px;border-top:1px solid var(--ln)}tr:hover td{background:#171c19}
+.em{text-align:center;color:var(--mu);padding:28px}.ac{text-align:right;white-space:nowrap}
+a{color:var(--g);cursor:pointer;font-weight:600}.wt{color:var(--w)}
+.bd{padding:2px 9px;border-radius:99px;background:#16281d;color:var(--g);font-size:12px;white-space:nowrap}.bd.w{background:#2e2410;color:var(--w)}.bd.r{background:#2e1414;color:var(--r)}.bd.m{background:var(--p2);color:var(--mu)}
+.b{background:var(--g);color:#04130a;border:0;border-radius:10px;padding:9px 14px;font:600 13px Onest,system-ui;cursor:pointer;transition:.15s}.b:hover{filter:brightness(1.1)}
+.b2{background:var(--p2);color:var(--tx);border:1px solid var(--ln)}.sm{padding:5px 10px;font-size:12px}.rdb{background:var(--r);color:#1a0505}
+input,select{background:var(--p2);border:1px solid var(--ln);color:var(--tx);border-radius:10px;padding:9px 11px;font:inherit;min-width:0;width:100%}
+.tl input,.tl select{width:auto}input:focus,select:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.ov{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:9;animation:f .15s}.md{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}
+@keyframes f{from{opacity:0}}.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:12px;color:var(--mu)}label input,label select{margin-top:4px;color:var(--tx);font-size:14px}
+.er{color:var(--r);font-size:12px;min-height:0}.ft{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dl b{display:block;font-weight:500}
+.ni{display:flex;gap:12px;padding:12px 4px;border-top:1px solid var(--ln)}.ni:first-child{border:0}
+.tt{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g);color:#04130a;padding:10px 16px;border-radius:10px;font-weight:600;z-index:10}
+.emp{border-style:dashed;text-align:center;margin-bottom:14px}
+@media(max-width:860px){.app{grid-template-columns:1fr}nav{position:static;height:auto;border:0}.nv{flex-direction:row;overflow-x:auto}.nv button{white-space:nowrap;width:auto}.two,.fg,.dl{grid-template-columns:1fr}main{padding:14px}}
+@media print{nav,.tl,.ac,.ft,.tt,#ov{display:none!important}.app{display:block}body,html{background:#fff;color:#000}.card{box-shadow:none;border-color:#ccc;background:#fff}td,th,.k{color:#000}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app"><nav><div class="lg"><i>V</i><div><b>VERDICT</b><small>Таксопарк · TAXI FLEET CRM</small></div></div><div class="nv" id="nv"></div>
+<div id="ub"></div></nav><main id="main"></main></div>
+<div class="ov" id="au" style="background:var(--bg)"></div>
+<div class="ov" id="ov" hidden><div class="md" id="md"></div></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem('vc_'+k):localStorage.setItem('vc_'+k,v)}catch(e){}};
+const fm=n=>(+n||0).toLocaleString('ru-RU')+' ₸',sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0),ago=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10),td=()=>ago(0);
+const soon=d=>d&&new Date(d)-Date.now()<=30*864e5,days=d=>Math.ceil((new Date(d)-Date.now())/864e5);
+const ROLES=['Администратор','Менеджер','Бухгалтер','Оператор'],A='vced';
+const P={Администратор:{drivers:A,cars:A,tx:A,orders:A,clients:A,team:A,audit:'v',rep:'v'},Менеджер:{drivers:'vce',cars:'vce',tx:'v',orders:'vce',clients:'vce',rep:'v'},Бухгалтер:{drivers:'v',cars:'v',tx:A,orders:'v',rep:'v'},Оператор:{drivers:'v',cars:'v',orders:'vce',clients:'vc'}};
+let role=ROLES[3],pg='dash',q='',fl='',fr='',to='',per='7',me=null,loading=true;
+const can=(m,a)=>(P[role][m]||'').includes(a);
+const T=(k,l,type,req,o)=>({k,l,type,req,o});
+const M={
+drivers:{t:'Водители',f:[T('name','ФИО','text',1),T('phone','Телефон','tel',1),T('iin','ИИН','text',1),T('lic','Номер ВУ','text',1),T('car','Автомобиль','text'),T('plate','Госномер','text'),T('status','Статус','sel',1,['Активен','Свободен','Заблокирован']),T('balance','Баланс, ₸','number'),T('debt','Задолженность, ₸','number'),T('reg','Дата регистрации','date',1)],cols:['name','phone','car','plate','status','balance','debt'],sf:'status'},
+cars:{t:'Автопарк',f:[T('model','Марка и модель','text',1),T('year','Год выпуска','number',1),T('plate','Госномер','text',1),T('vin','VIN','text'),T('owner','Владелец','text'),T('status','Статус','sel',1,['Свободен','В аренде','На ремонте','Недоступен']),T('driver','Водитель','ref:drivers'),T('rent','Аренда, ₸/сут','number'),T('inspect','Тех. осмотр до','date'),T('insur','Страховка до','date')],cols:['model','plate','status','driver','rent','inspect','insur'],sf:'status'},
+tx:{t:'Финансы',f:[T('date','Дата','date',1),T('type','Тип','sel',1,['Доход','Комиссия','Аренда','Расход']),T('amount','Сумма, ₸','number',1),T('driver','Водитель','ref:drivers'),T('note','Комментарий','text')],cols:['date','type','amount','driver','note'],sf:'type'},
+orders:{t:'Заказы',f:[T('no','Номер заказа','text',1),T('driver','Водитель','ref:drivers',1),T('at','Дата и время','datetime-local',1),T('price','Стоимость, ₸','number',1),T('fee','Комиссия, ₸','number'),T('status','Статус','sel',1,['Выполнен','Отменён','В обработке']),T('src','Источник','sel',0,['Приложение','Звонок','Партнёр']),T('client','Клиент','ref:clients')],cols:['no','driver','at','price','fee','status','src'],sf:'status'},
+clients:{t:'Клиенты',f:[T('name','Имя','text',1),T('phone','Телефон','tel',1),T('note','Комментарий менеджера','text')],cols:['name','phone','n','sum','last','note']},
+staff:{t:'Сотрудники',f:[T('name','Имя','text',1),T('login','Email','email',1),T('role','Роль','sel',1,ROLES)],cols:['name','login','role'],sf:'role'}};
+const ST={drivers:[],cars:[],tx:[],orders:[],clients:[],staff:[]},L={n:'Заказов',sum:'Сумма заказов',last:'Последняя поездка'},MON=['balance','debt','amount','price','fee','rent','sum'];
+const F=(c,k)=>M[c].f.find(x=>x.k==k),bc=v=>/Заблок|Отмен|Расход|Недост/.test(v)?'r':/обработ|ремонт/.test(v)?'w':/Активен|Свободен|Выполн|Доход|Комисс|Аренд|аренде/.test(v)?'':'m';
+function toast(t){const e=document.createElement('div');e.className='tt';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)}
+function cell(c,r,k){const v=r[k];
+if(c=='clients'&&L[k]){const o=ST.orders.filter(x=>x.client==r.name);return k=='n'?o.length:k=='sum'?fm(sum(o.filter(x=>x.status=='Выполнен'),'price')):(o.map(x=>x.at).sort().pop()||'—').replace('T',' ')}
+if(!v&&v!==0)return '—';
+if(k=='status'||k=='role'||k=='type')return `<span class="bd ${bc(v)}">${esc(v)}</span>`;
+if(MON.includes(k))return fm(v);if(k=='at')return esc(v.replace('T',' '));
+if((k=='inspect'||k=='insur')&&v)return `<span class="${soon(v)?'wt':''}">${esc(v)}</span>`;
+if(k=='name'&&c=='drivers')return `<a data-a="det" data-id="${r.id}">${esc(v)}</a>`;return esc(v)}
+function rows(c){const m=M[c],s=q.toLowerCase();const a=ST[c].filter(r=>!(s&&!m.f.some(f=>String(r[f.k]||'').toLowerCase().includes(s)))&&!(fl&&r[m.sf]!=fl)&&!(c=='tx'&&((fr&&r.date<fr)||(to&&r.date>to))));
+const d=m.f.find(f=>/date/.test(f.type));if(d)a.sort((x,y)=>(y[d.k]||'').localeCompare(x[d.k]||''));return a}
+function act(c,r){let h='';if(c=='cars'&&r.driver&&can(c,'e'))h+=`<button class="b b2 sm" data-a="unl" data-id="${r.id}">Отвязать</button> `;
+if(can(c,'e'))h+=`<button class="b b2 sm" data-a="edit" data-m="${c}" data-id="${r.id}">Изменить</button> `;if(can(c,'d'))h+=`<button class="b b2 sm" style="color:var(--r)" data-a="del" data-m="${c}" data-id="${r.id}">Удалить</button>`;return h}
+function tb(c){const m=M[c],a=rows(c);if(!a.length)return `<tr><td colspan="9" class="em">${ST[c].length?'Ничего не найдено. Измените поиск или фильтр.':'Пока пусто.'+(can(c,'c')?' Нажмите «Добавить», чтобы создать первую запись.':'')}</td></tr>`;
+return a.map(r=>'<tr>'+m.cols.map(k=>`<td>${cell(c,r,k)}</td>`).join('')+`<td class="ac">${act(c,r)}</td></tr>`).join('')}
+function fin(){const a=rows('tx'),i=sum(a.filter(x=>x.type!='Расход'),'amount'),e=sum(a.filter(x=>x.type=='Расход'),'amount');
+return [['Доходы',i],['Расходы',e],['Прибыль',i-e],['Задолженность водителей',sum(ST.drivers,'debt')]].map(([l,v])=>`<div class="card"><small>${l}</small><div class="k ${l=='Прибыль'?'g':''}">${fm(v)}</div></div>`).join('')}
+function list(c){const m=M[c],s=m.sf&&F(c,m.sf);
+return `<div class="hd"><h1>${m.t}</h1><div class="tl"><input id="q" placeholder="Поиск" value="${esc(q)}">${s?`<select id="fl"><option value="">Все: ${s.l.toLowerCase()}</option>${s.o.map(o=>`<option ${fl==o?'selected':''}>${o}</option>`).join('')}</select>`:''}${c=='tx'?`<input type="date" id="fr" value="${fr}" title="С"><input type="date" id="to" value="${to}" title="По">`:''}${can(c,'c')?`<button class="b" data-a="add" data-m="${c}">+ Добавить</button>`:''}<button class="b b2" data-a="exp" data-m="${c}">Excel</button><button class="b b2" onclick="print()">PDF</button></div></div>${c=='tx'?`<div class="cards" id="kp">${fin()}</div>`:''}<div class="card sc"><table><thead><tr>${m.cols.map(k=>`<th>${L[k]||F(c,k).l}</th>`).join('')}<th></th></tr></thead><tbody id="tb">${tb(c)}</tbody></table></div>`}
+function bars(sr,lb,col,f){const W=560,H=140,g=W/lb.length,w=g/(sr.length+1),mx=Math.max(1,...sr.flat());
+return `<svg viewBox="0 0 ${W} ${H+18}" width="100%">`+lb.map((l,i)=>sr.map((s,j)=>{const h=s[i]/mx*H;return `<rect x="${i*g+w/2+j*w}" y="${H-h}" width="${w-2}" height="${s[i]?Math.max(h,2):0}" rx="3" fill="${col[j]}"><title>${l}: ${f(s[i])}</title></rect>`}).join('')+`<text x="${i*g+g/2}" y="${H+14}" text-anchor="middle" fill="#8b968f" font-size="10">${l}</text>`).join('')+'</svg>'}
+function dash(){const d=ST.drivers,ct=s=>d.filter(x=>x.status==s).length,I=t=>t.type!='Расход',inc=f=>sum(ST.tx.filter(t=>I(t)&&t.date>=f),'amount');
+const dy=[...Array(14)].map((_,i)=>ago(13-i)),wk=[...Array(8)].map((_,i)=>7-i);
+const K=[['Всего водителей',d.length],['Активные',ct('Активен')],['Свободные',ct('Свободен')],['Заблокированные',ct('Заблокирован')],['Автомобилей',ST.cars.length],['В аренде',ST.cars.filter(x=>x.status=='В аренде').length],['Общий доход',fm(inc(''))],['Задолженности',fm(sum(d,'debt'))],['Доход за день',fm(inc(ago(0)))],['Доход за неделю',fm(inc(ago(6)))],['Доход за месяц',fm(inc(ago(29)))]];
+return `<div class="hd"><h1>Панель управления</h1><small>Verdict Таксопарк</small></div>${!d.length&&!ST.cars.length?`<div class="card emp"><b>База пуста — все показатели равны нулю.</b><p class="mu">Добавьте первого водителя или автомобиль, и здесь появится статистика.</p>${can('drivers','c')?'<button class="b" data-a="add" data-m="drivers">+ Добавить водителя</button>':''}</div>`:''}<div class="cards">${K.map(([l,v])=>`<div class="card"><small>${l}</small><div class="k ${l=='Общий доход'?'g':''}">${v}</div></div>`).join('')}</div>
+<div class="two"><div class="card"><b>Доходы и расходы за 14 дней</b><p class="mu" style="margin:2px 0 8px">Зелёные — доходы, серые — расходы</p>${bars([dy.map(x=>sum(ST.tx.filter(t=>t.date==x&&I(t)),'amount')),dy.map(x=>sum(ST.tx.filter(t=>t.date==x&&!I(t)),'amount'))],dy.map(x=>x.slice(8)),['#2dff7a','#46514a'],fm)}</div>
+<div class="card"><b>Новые водители по неделям</b><p class="mu" style="margin:2px 0 8px">Последние 8 недель</p>${bars([wk.map(i=>d.filter(x=>x.reg>=ago(i*7+6)&&x.reg<=ago(i*7)).length)],wk.map(i=>'−'+i),['#2dff7a'],String)}</div></div>`}
+function repd(){const f=ago(+per-1),t=ST.tx.filter(x=>x.date>=f),i=sum(t.filter(x=>x.type!='Расход'),'amount'),e=sum(t.filter(x=>x.type=='Расход'),'amount'),o=ST.orders.filter(x=>(x.at||'').slice(0,10)>=f&&x.status=='Выполнен');
+return {i,e,o,nd:ST.drivers.filter(x=>x.reg>=f).length,dr:ST.drivers.map(x=>{const z=o.filter(y=>y.driver==x.name);return [x.name,z.length,sum(z,'price'),sum(z,'fee'),+x.debt||0]}),cr:ST.cars.map(x=>[x.model,x.plate,x.status,x.driver||'—',+x.rent||0])}}
+const tbl=(h,a)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead>${a.length?a.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join(''):`<tr><td class="em" colspan="${h.length}">Нет данных</td></tr>`}</table>`;
+function rep(){const r=repd();return `<div class="hd"><h1>Отчёты</h1><div class="tl"><select id="pr">${[['1','За день'],['7','За неделю'],['30','За месяц']].map(([v,l])=>`<option value="${v}" ${per==v?'selected':''}>${l}</option>`).join('')}</select><button class="b b2" data-a="rexp">Excel</button></div></div>
+<div class="cards">${[['Доход',fm(r.i)],['Расходы',fm(r.e)],['Прибыль',fm(r.i-r.e)],['Выполнено заказов',r.o.length],['Новых водителей',r.nd]].map(([l,v])=>`<div class="card"><small>${l}</small><div class="k">${v}</div></div>`).join('')}</div>
+<div class="card sc"><b>По водителям</b>${tbl(['Водитель','Заказов','Выручка','Комиссия','Долг'],r.dr.map(x=>[x[0],x[1],fm(x[2]),fm(x[3]),fm(x[4])]))}</div><br><div class="card sc"><b>По автомобилям</b>${tbl(['Авто','Госномер','Статус','Водитель','Аренда/сут'],r.cr.map(x=>[...x.slice(0,4),fm(x[4])]))}</div>`}
+function nts(){const a=[];ST.drivers.forEach(d=>{if(d.reg>=ago(7))a.push(['Новая регистрация',`${d.name} · ${d.reg}`]);if(+d.debt>0)a.push(['Задолженность',`${d.name}: ${fm(d.debt)}`])});
+ST.cars.forEach(c=>[['insur','Страховка'],['inspect','Тех. осмотр / обслуживание']].forEach(([k,l])=>{if(c[k]&&soon(c[k]))a.push([l,`${c.model} ${c.plate}: `+(days(c[k])<0?'просрочено':`осталось ${days(c[k])} дн.`)])}));
+[...ST.tx].sort((x,y)=>y.date.localeCompare(x.date)).slice(0,5).forEach(x=>a.push(['Финансовая операция',`${x.type} ${fm(x.amount)} · ${x.date}`]));return a}
+function ntv(){const a=nts();return `<div class="hd"><h1>Уведомления</h1></div><div class="card">${a.length?a.map(([t,s])=>`<div class="ni"><span class="bd ${/Задолж|Страх|Тех/.test(t)?'w':''}">${t}</span><span>${esc(s)}</span></div>`).join(''):'<p class="em">Новых уведомлений нет. Они появятся при регистрации водителей, долгах, истекающих документах и новых платежах.</p>'}</div>`}
+const N=[['dash','◧','Панель'],['drivers','☰','Водители'],['cars','◫','Автопарк'],['tx','₸','Финансы'],['orders','⇄','Заказы'],['clients','☺','Клиенты'],['team','⚙','Команда'],['audit','▥','Журнал'],['rep','▤','Отчёты'],['nt','◔','Уведомления'],['prof','◉','Профиль']];
+const V={dash,rep,nt:ntv};
+function render(){$('#nv').innerHTML=N.filter(([m])=>m=='dash'||m=='nt'||m=='prof'||can(m,'v')).map(([m,i,l])=>`<button class="${pg==m?'on':''}" data-a="nav" data-m="${m}"><span>${i}</span>${l}${m=='nt'&&nts().length?`<em>${nts().length}</em>`:''}</button>`).join('');
+$('#ub').innerHTML=me?`<b>${esc(TEN.name||'')}</b><br><small>${esc(me.full_name||me.email)}</small><br><span class="bd">${RN[me.role]}</span> <button class="b b2 sm" data-s="out">Выйти</button>`:'';$('#main').innerHTML=loading?'<p class="em">Загрузка данных…</p>':V[pg]?V[pg]():list(pg)}
+const modal=h=>{$('#md').innerHTML=h;$('#ov').hidden=false},closeM=()=>$('#ov').hidden=true;
+function fld(c,f,v){const n=f.type=='sel'?f.o:f.type.startsWith('ref')?[...new Set([...ST[f.type.slice(4)].map(x=>x.name||x.model),v].filter(Boolean))]:null;
+return `<div><label>${f.l}${f.req?' *':''}${n?`<select name="${f.k}">${f.type=='sel'&&f.req?'':'<option value="">—</option>'}${n.map(o=>`<option ${o==v?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input name="${f.k}" type="${f.type}" value="${esc(v)}" ${f.type=='number'?'min="0" step="any"':''}>`}</label><div class="er" data-e="${f.k}"></div></div>`}
+function form(c,id){const r=ST[c].find(x=>x.id==id)||{};modal(`<h2>${id?'Изменить':'Новая запись'}: ${M[c].t.toLowerCase()}</h2><div class="fg">${M[c].f.map(f=>fld(c,f,r[f.k]??(f.k=='reg'||f.k=='date'?td():'')) ).join('')}</div><div class="ft"><button class="b b2" data-a="x">Отмена</button><button class="b" data-a="save" data-m="${c}" data-id="${id||''}">Сохранить</button></div>`)}
+function chk(f,v){if(f.req&&!String(v).trim())return 'Обязательное поле';if(!v)return '';if(f.k=='iin'&&!/^\d{12}$/.test(v))return 'ИИН — 12 цифр';if(f.type=='tel'&&!/^\+?[\d\s()-]{10,18}$/.test(v))return 'Телефон: не меньше 10 цифр';if(f.type=='email'&&!/^\S+@\S+\.\S+$/.test(v))return 'Неверный email';if(f.type=='number'&&+v<0)return 'Не меньше 0';return ''}
+async function save(c,id){const o={...(ST[c].find(x=>x.id==id)||{})};let bad=0;M[c].f.forEach(f=>{const e=$(`[name=${f.k}]`),m=chk(f,e.value);$(`[data-e=${f.k}]`).textContent=m;if(m)bad=1;o[f.k]=f.type=='number'&&e.value!==''?+e.value:e.value});if(bad)return;
+if(c=='cars'&&o.driver&&o.status=='Свободен')o.status='В аренде';if(await put(c,o)){closeM();toast('Сохранено')}}
+function det(id){const r=ST.drivers.find(x=>x.id==id);if(!r)return;const h=a=>a.length?'<table>'+a.map(x=>'<tr>'+x.map(y=>`<td>${esc(y)}</td>`).join('')+'</tr>').join('')+'</table>':'<p class="mu">Операций пока нет</p>';
+modal(`<h2>${esc(r.name)} ${cell('drivers',r,'status')}</h2><div class="dl">${M.drivers.f.filter(f=>f.k!='name'&&f.k!='status').map(f=>`<div><small>${f.l}</small><b>${cell('drivers',r,f.k)}</b></div>`).join('')}</div><h3>История платежей</h3>${h(ST.tx.filter(x=>x.driver==r.name).map(x=>[x.date,x.type,fm(x.amount)]))}<h3>История поездок</h3>${h(ST.orders.filter(x=>x.driver==r.name).map(x=>[(x.at||'').replace('T',' '),x.no,fm(x.price)]))}<div class="ft"><button class="b b2" data-a="x">Закрыть</button></div>`)}
+function xl(name,head,body){if(!window.XLSX)return toast('Библиотека Excel не загрузилась');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([head,...body]),'Данные');XLSX.writeFile(wb,name+'.xlsx')}
+const txt=h=>new DOMParser().parseFromString(h,'text/html').body.textContent;
+document.addEventListener('click',e=>{if(e.target.id=='ov')return closeM();const t=e.target.closest('[data-a]');if(!t)return;const{a,m,id}=t.dataset;
+if(a=='nav'){pg=m;q=fl=fr=to='';render()}else if(a=='add'&&can(m,'c'))form(m);else if(a=='edit'&&can(m,'e'))form(m,id);
+else if(a=='del'&&can(m,'d'))modal(`<h2>Удалить запись?</h2><p class="mu">Действие нельзя отменить.</p><div class="ft"><button class="b b2" data-a="x">Отмена</button><button class="b rdb" data-a="dy" data-m="${m}" data-id="${id}">Удалить</button></div>`);
+else if(a=='dy'&&can(m,'d')){rm(m,id);closeM()}else if(a=='x')closeM();else if(a=='save')save(m,id);else if(a=='det')det(id);
+else if(a=='unl'){const c=ST.cars.find(x=>x.id==id);put('cars',{...c,driver:'',status:'Свободен'});toast('Водитель отвязан')}
+else if(a=='exp'){const c=M[m];xl(c.t,c.cols.map(k=>L[k]||F(m,k).l),rows(m).map(r=>c.cols.map(k=>txt(String(cell(m,r,k))))))}
+else if(a=='rexp'){const r=repd();xl('Отчёт',['Водитель','Заказов','Выручка','Комиссия','Долг'],r.dr)}});
+document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(!['q','fl','fr','to'].includes(i))return;({q:()=>q=v,fl:()=>fl=v,fr:()=>fr=v,to:()=>to=v})[i]();$('#tb').innerHTML=tb(pg);if(pg=='tx')$('#kp').innerHTML=fin()});
+document.addEventListener('change',e=>{if(e.target.id=='rl'){role=e.target.value;ls('role',role);if(pg!='dash'&&pg!='nt'&&!can(pg,'v'))pg='dash';render()}if(e.target.id=='pr'){per=e.target.value;render()}if(['fl','fr','to'].includes(e.target.id))return});
+render();
+/* ===== Supabase: вход, таксопарк, команда, журнал, резервные копии ===== */
+const SB=(window.supabase&&window.CFG&&CFG.url&&!/YOUR/.test(CFG.url))?supabase.createClient(CFG.url,CFG.key):null;
+const RM={owner:'Администратор',admin:'Администратор',manager:'Менеджер',accountant:'Бухгалтер',operator:'Оператор'},RN={owner:'Владелец',admin:'Админ',manager:'Менеджер',accountant:'Бухгалтер',operator:'Оператор'},DT=['drivers','cars','tx','orders','clients'];
+const ER={23505:'Такая запись уже есть: проверьте ИИН, госномер или номер заказа',23514:'Значение не прошло проверку: сумма, комиссия или ИИН указаны неверно',42501:'Недостаточно прав для этого действия'};
+const fe=e=>ER[e.code]||(/forbidden|bad value/.test(e.message)?'Недостаточно прав для этого действия':/already/.test(e.message)?'Этот email уже зарегистрирован':e.message);
+const dl=(n,b)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),999)};
+let MEM=[],INV=[],AUD=[],TEN={};
+async function load(c){const{data,error}=await SB.from(c).select('*').limit(5000);if(error)return toast(fe(error));ST[c]=data;render()}
+async function loadX(){const[m,i,a]=await Promise.all([SB.from('members').select('*').order('created_at'),SB.from('invites').select('*').is('accepted_at',null),can('audit','v')?SB.from('audit_log').select('*').order('at',{ascending:false}).limit(200):{data:[]}]);MEM=m.data||[];INV=i.data||[];AUD=a.data||[];render()}
+async function put(c,o){const isNew=!ST[c].some(x=>x.id==o.id);o.id=o.id||crypto.randomUUID();const r={};for(const[k,v]of Object.entries(o))if(!['tenant_id','created_by','created_at'].includes(k))r[k]=v===''?null:v;
+const q=isNew?SB.from(c).insert(r).select():SB.from(c).update(r).eq('id',o.id).select();const{data,error}=await q;
+if(error){toast(fe(error));return false}if(!data.length){toast(fe({code:42501,message:''}));return false}await load(c);return true}
+async function rm(c,id){const{data,error}=await SB.from(c).delete().eq('id',id).select();if(error)return toast(fe(error));if(!data.length)return toast(fe({code:42501,message:''}));toast('Удалено');load(c)}
+function au(m,msg=''){const f={in:['Вход',[['em','Email','email'],['pw','Пароль','password']],'Войти'],up:['Регистрация таксопарка',[['on','Название таксопарка','text'],['fn','Ваше имя','text'],['em','Email','email'],['pw','Пароль (от 8 символов)','password']],'Создать таксопарк'],fg:['Восстановление пароля',[['em','Email','email']],'Отправить ссылку'],rec:['Новый пароль',[['pw','Новый пароль (от 8 символов)','password']],'Сохранить пароль']}[m];
+$('#au').hidden=false;$('#au').innerHTML=`<div class="card" style="width:min(400px,100%)"><div class="lg"><i>V</i><div><b>VERDICT</b><small>TAXI FLEET CRM</small></div></div><h2>${f[0]}</h2>${msg?`<p class="wt">${esc(msg)}</p>`:''}${f[1].map(([i,l,t])=>`<label>${l}<input id="a_${i}" type="${t}"></label><br>`).join('')}<button class="b" style="width:100%" data-s="go" data-m="${m}">${f[2]}</button><p class="mu">${m=='in'?'<a data-s="up">Создать таксопарк</a> · <a data-s="fg">Забыли пароль?</a>':'<a data-s="in">Ко входу</a>'}</p></div>`}
+async function enter(){const{data:{user}}=await SB.auth.getUser();if(!user)return au('in');const{data:m}=await SB.from('members').select('*').eq('user_id',user.id).maybeSingle();
+if(!m)return au('in','Аккаунт не привязан к таксопарку. Обратитесь к владельцу.');if(m.status!='active')return au('in','Доступ отключён владельцем таксопарка.');
+me=m;role=RM[m.role];$('#au').hidden=true;TEN=(await SB.from('tenants').select('*').maybeSingle()).data||{};
+await Promise.all([...DT.map(load),loadX()]);loading=false;render();
+SB.channel('crm').on('postgres_changes',{event:'*',schema:'public'},p=>DT.includes(p.table)?load(p.table):loadX()).subscribe()}
+const lock=m=>m.user_id==me.user_id||m.role=='owner'||(me.role=='admin'&&m.role=='admin');
+function teamv(){const ro=['manager','accountant','operator','admin'];
+return `<div class="hd"><h1>Команда</h1></div><div class="card sc"><table><thead><tr><th>Имя</th><th>Email</th><th>Роль</th><th>Доступ</th><th></th></tr></thead>${MEM.map(m=>`<tr><td>${esc(m.full_name||'—')}</td><td>${esc(m.email)}</td><td>${lock(m)?RN[m.role]:`<select data-s="rl" data-u="${m.user_id}" data-st="${m.status}">${ro.filter(r=>r!='admin'||me.role=='owner'||m.role=='admin').map(r=>`<option value="${r}" ${r==m.role?'selected':''}>${RN[r]}</option>`).join('')}</select>`}</td><td><span class="bd ${m.status=='active'?'':'r'}">${m.status=='active'?'Активен':'Заблокирован'}</span></td><td class="ac">${lock(m)?'':`<button class="b b2 sm" data-s="bl" data-u="${m.user_id}" data-r="${m.role}" data-st="${m.status=='active'?'blocked':'active'}">${m.status=='active'?'Заблокировать':'Вернуть доступ'}</button>`}</td></tr>`).join('')}</table></div><br>
+<div class="card"><b>Пригласить сотрудника</b><p class="mu">Сотрудник регистрируется на сайте с этим email и автоматически попадает в ваш таксопарк с выбранной ролью. Письмо с приглашением система не отправляет: передайте ссылку на сайт сами.</p><div class="tl"><input id="ie" type="email" placeholder="email@example.com"><select id="ir">${ro.filter(r=>r!='admin'||me.role=='owner').map(r=>`<option value="${r}">${RN[r]}</option>`).join('')}</select><button class="b" data-s="inv">Пригласить</button></div>${INV.length?`<h3>Ожидают регистрации</h3>${INV.map(i=>`<div class="ni"><span>${esc(i.email)} · ${RN[i.role]}</span><button class="b b2 sm" data-s="ci" data-id="${i.id}">Отозвать</button></div>`).join('')}`:''}</div>`}
+function audv(){const nm=u=>{const m=MEM.find(x=>x.user_id==u);return m?(m.full_name||m.email):'—'},TB={drivers:'Водители',cars:'Автопарк',tx:'Финансы',orders:'Заказы',clients:'Клиенты',members:'Команда',invites:'Приглашения',tenants:'Таксопарк'},AC={INSERT:'создание',UPDATE:'изменение',DELETE:'удаление'};
+return `<div class="hd"><h1>Журнал действий</h1><small>Последние 200 событий</small></div><div class="card sc">${tbl(['Время','Сотрудник','Раздел','Действие'],AUD.map(a=>[new Date(a.at).toLocaleString('ru-RU'),nm(a.user_id),TB[a.tbl]||a.tbl,AC[a.action]||a.action]))}</div>`}
+function prof(){const adm=can('team','v');
+return `<div class="hd"><h1>Профиль</h1></div><div class="two"><div class="card"><b>Ваш аккаунт</b><p class="mu">${esc(me.email)} · ${RN[me.role]}</p><label>Имя<input id="pn" value="${esc(me.full_name)}"></label><br><button class="b" data-s="nm">Сохранить имя</button><h3>Безопасность</h3><label>Новый пароль<input id="pp" type="password" placeholder="от 8 символов"></label><br><div class="tl"><button class="b b2" data-s="pw">Сменить пароль</button><button class="b b2" data-s="oth">Выйти на других устройствах</button><button class="b b2" data-s="out">Выйти</button></div></div>
+${adm?`<div class="card"><b>Таксопарк</b><br><label>Название<input id="tn" value="${esc(TEN.name)}"></label><br><label>Телефон<input id="tp" value="${esc(TEN.phone)}"></label><br><label>Адрес<input id="tr" value="${esc(TEN.address)}"></label><br><div class="tl"><button class="b" data-s="tn">Сохранить</button><button class="b b2" data-s="bk">Скачать резервную копию</button>${me.role=='owner'?'<label class="b b2" style="cursor:pointer;margin:0;color:var(--tx)">Восстановить из копии<input type="file" id="rf" accept=".json" hidden></label>':''}</div></div>`:''}</div>`}
+Object.assign(V,{team:teamv,audit:audv,prof});
+const run=async(p,ok)=>{const{error}=await p;if(error)return toast(fe(error));toast(ok);loadX()};
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-s]');if(!t||!SB)return;const s=t.dataset.s,m=t.dataset.m,d=t.dataset,v=i=>(($('#a_'+i)||{}).value||'').trim();
+if(['in','up','fg'].includes(s))return au(s);
+if(s=='go'){const em=v('em'),pw=v('pw');if(m!='rec'&&!/^\S+@\S+\.\S+$/.test(em))return au(m,'Введите корректный email');
+if(m=='in'&&!pw||['up','rec'].includes(m)&&pw.length<8)return au(m,m=='in'?'Введите пароль':'Пароль — не меньше 8 символов');if(m=='up'&&!v('on'))return au(m,'Укажите название таксопарка');
+t.disabled=true;t.textContent='Подождите…';let r;
+if(m=='in'){r=await SB.auth.signInWithPassword({email:em,password:pw});if(!r.error)return enter()}
+if(m=='up'){r=await SB.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin,data:{org_name:v('on'),full_name:v('fn')}}});if(!r.error)return r.data.session?enter():au('in','Мы отправили письмо: подтвердите email и войдите.')}
+if(m=='fg'){r=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin});if(!r.error)return au('in','Ссылка для смены пароля отправлена на почту.')}
+if(m=='rec'){r=await SB.auth.updateUser({password:pw});if(!r.error){history.replaceState(null,'',location.pathname);toast('Пароль изменён');return enter()}}
+return au(m,/Invalid login/.test(r.error.message)?'Неверный email или пароль':r.error.message)}
+if(s=='out'){await SB.auth.signOut();location.reload()}
+if(s=='oth')run(SB.auth.signOut({scope:'others'}),'Другие сеансы завершены');
+if(s=='pw'){const p=$('#pp').value;if(p.length<8)return toast('Пароль — не меньше 8 символов');run(SB.auth.updateUser({password:p}),'Пароль изменён')}
+if(s=='nm'){const{error}=await SB.rpc('set_my_name',{p_name:$('#pn').value});if(error)return toast(fe(error));me.full_name=$('#pn').value.trim();loadX();toast('Имя сохранено')}
+if(s=='tn'){const n=$('#tn').value.trim();if(!n)return toast('Название не может быть пустым');const{data,error}=await SB.from('tenants').update({name:n,phone:$('#tp').value.trim()||null,address:$('#tr').value.trim()||null}).eq('id',TEN.id).select();if(error||!data.length)return toast(error?fe(error):fe({code:42501,message:''}));TEN=data[0];toast('Данные таксопарка сохранены');render()}
+if(s=='bk'){const{data,error}=await SB.rpc('export_tenant');if(error)return toast(fe(error));dl('verdict-backup-'+td()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}))}
+if(s=='inv'){const em=$('#ie').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return toast('Введите корректный email');run(SB.rpc('invite_member',{p_email:em,p_role:$('#ir').value}),'Приглашение создано')}
+if(s=='ci')run(SB.rpc('cancel_invite',{p_id:d.id}),'Приглашение отозвано');
+if(s=='bl')run(SB.rpc('set_member',{p_user:d.u,p_role:d.r,p_status:d.st}),d.st=='blocked'?'Сотрудник заблокирован':'Доступ возвращён')});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.s=='rl')run(SB.rpc('set_member',{p_user:t.dataset.u,p_role:t.value,p_status:t.dataset.st}),'Роль изменена');
+if(t.id=='rf'&&t.files[0]){const f=t.files[0],rd=new FileReader();rd.onload=async()=>{let o;try{o=JSON.parse(rd.result)}catch(x){return toast('Файл не является резервной копией')}
+if(!confirm('Все текущие данные таксопарка будут заменены данными из копии. Продолжить?'))return;const{error}=await SB.rpc('restore_tenant',{p:o});if(error)return toast(fe(error));await Promise.all(DT.map(load));toast('Данные восстановлены')};rd.readAsText(f)}});
+(async()=>{if(!SB){$('#au').hidden=false;$('#au').innerHTML='<div class="card"><h2>Нужна настройка</h2><p>Откройте config.js и вставьте URL и публичный anon key проекта Supabase (см. README.md).</p></div>';return}
+SB.auth.onAuthStateChange(ev=>{if(ev=='PASSWORD_RECOVERY')au('rec')});
+if(location.hash.includes('type=recovery'))return au('rec');
+const{data:{session}}=await SB.auth.getSession();session?enter():au('in')})();
+</script></body></html>
